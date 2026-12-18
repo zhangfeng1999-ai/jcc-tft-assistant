@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101426" />
+  <title>金铲铲阵容助手 · 每日更新</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">TFT / 金铲铲 · 自动数据</div>
+    <h1>阵容数据助手</h1>
+    <p class="sub">云端每天抓取 OP.GG 统计，iPhone 打开自动读取最新 JSON；抓取失败时保留上一份有效数据。</p>
+    <div class="meta-grid">
+      <div class="meta"><b id="version">加载中</b><span>数据版本</span></div>
+      <div class="meta"><b id="updated">—</b><span>抓取时间</span></div>
+      <div class="meta"><b id="sample">—</b><span>样本口径</span></div>
+      <div class="meta"><b id="sourceCount">—</b><span>已收录阵容</span></div>
+    </div>
+    <div class="notice" id="statusNotice">正在读取云端数据…</div>
+    <div class="updatebar">
+      <button id="refreshBtn" type="button">立即刷新</button>
+      <button id="exportBtn" type="button">导出 JSON</button>
+      <button id="importBtn" type="button">导入 JSON</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden />
+      <small id="cacheText">首次打开会使用内置快照。</small>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="筛选和排序">
+    <div class="search-row">
+      <input id="search" type="search" placeholder="搜阵容、主C、装备、阵容码…" autocomplete="off" />
+    </div>
+    <div class="chips" id="filterChips"></div>
+    <div class="sort-row">
+      <select id="sort">
+        <option value="winRate">按登顶率（第一名率）</option>
+        <option value="top4">按前四率</option>
+        <option value="avg">按平均名次（越小越好）</option>
+        <option value="games">按样本量</option>
+        <option value="pick">按挑选率</option>
+        <option value="name">按名称</option>
+      </select>
+      <div class="count" id="count"></div>
+    </div>
+  </section>
+
+  <main class="cards" id="cards"></main>
+
+  <section class="sources">
+    <h2>数据来源与更新机制</h2>
+    <ul>
+      <li>OP.GG：<a href="https://www.op.gg/zh-cn/tft/meta-trends/comps?region=global&tier=PLATINUM&window=72" target="_blank" rel="noopener">S19 阵容统计</a></li>
+      <li>GitHub Actions：每天北京时间 08:10 自动运行 <code>scripts/fetch_tft.py</code>，校验后提交 <code>data/comps.json</code>。</li>
+      <li>国服阵容码、海克斯、神器和开局条件：自动统计可抓取，但仍建议人工审核后写入 <code>data/manual.json</code>。</li>
+    </ul>
+    <p style="color:var(--muted);font-size:12.5px;margin-bottom:0">
+      浏览器不能在关闭网页后自行定时抓取。真正的“每天自动更新”由 GitHub Actions 或 Cloudflare Worker 完成；iPhone 只负责读取最新 JSON。
+    </p>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
