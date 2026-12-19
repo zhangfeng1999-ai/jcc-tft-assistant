@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080b16" />
+  <meta name="description" content="金铲铲之战阵容数据助手：OP.GG 统计、阵容筛选、收藏、阵容码与运营详情。" />
+  <title>金铲铲阵容助手 · 每日更新</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="eyebrow">TFT / 金铲铲 · 自动数据</div>
+    <h1>阵容数据助手</h1>
+    <p>云端每天抓取 OP.GG 统计，iPhone 打开自动读取最新 JSON；抓取失败时保留上一份有效数据，并优先显示内置快照。</p>
+
+    <div class="meta-grid">
+      <div class="meta-card"><b id="version">加载中</b><span>数据版本</span></div>
+      <div class="meta-card"><b id="updated">—</b><span>抓取时间</span></div>
+      <div class="meta-card"><b id="sample">—</b><span>样本口径</span></div>
+      <div class="meta-card"><b id="sourceCount">—</b><span>已收录阵容</span></div>
+    </div>
+
+    <div class="notice" id="statusNotice">正在读取云端数据…</div>
+
+    <div class="actions">
+      <button class="btn primary" id="refreshBtn" type="button">立即刷新</button>
+      <button class="btn" id="exportBtn" type="button">导出 JSON</button>
+      <button class="btn" id="importBtn" type="button">导入 JSON</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden />
+    </div>
+    <small class="cache-line" id="cacheText">首次打开会使用内置快照。</small>
+  </header>
+
+  <section class="toolbar" aria-label="筛选和排序">
+    <div class="search-row">
+      <input id="search" class="search-box" type="search" placeholder="搜阵容、主C、装备、阵容码、运营关键词…" autocomplete="off" />
+      <select id="sort" aria-label="排序方式">
+        <option value="winRate">按登顶率（第一名率）</option>
+        <option value="top4">按前四率</option>
+        <option value="avg">按平均名次（越小越好）</option>
+        <option value="games">按样本量</option>
+        <option value="pick">按挑选率</option>
+        <option value="name">按名称</option>
+      </select>
+    </div>
+    <div class="chips" id="filterChips"></div>
+  </section>
+
+  <div class="result-line">
+    <span>当前显示 <b id="count">—</b></span>
+    <span>点击卡片可展开装备、运营与阵容码</span>
+  </div>
+
+  <main class="cards" id="cards" aria-live="polite"></main>
+
+  <section class="sources" style="margin-top:28px;padding:22px;border:1px solid var(--line);border-radius:var(--radius-xl);background:rgba(255,255,255,.035)">
+    <h2 style="margin:0 0 12px;font-size:20px;letter-spacing:-.02em">数据来源与更新机制</h2>
+    <ul style="margin:0;padding-left:20px;color:var(--muted);line-height:1.9;font-size:13.5px">
+      <li>OP.GG：<a href="https://www.op.gg/zh-cn/tft/meta-trends/comps?region=global&tier=PLATINUM&window=72" target="_blank" rel="noopener" style="color:var(--cyan)">S19 阵容统计</a></li>
+      <li>GitHub Actions：每天北京时间 08:10 自动运行 <code>scripts/fetch_tft.py</code>，校验后更新 JSON，并通过 <code>scripts/build_embedded.py</code> 把有效数据内嵌进 <code>app.js</code>。</li>
+      <li>国服阵容码、海克斯、神器、装备和运营节奏：写入 <code>data/manual.json</code>，网页按阵容 ID 合并；未确认内容不会虚构。</li>
+    </ul>
+    <p style="color:var(--faint);font-size:12.5px;line-height:1.7;margin:14px 0 0">
+      浏览器不能在关闭网页后自行定时抓取。真正的“每天自动更新”由 GitHub Actions 或 Cloudflare Worker 完成；iPhone 只负责读取最新数据。
+    </p>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
