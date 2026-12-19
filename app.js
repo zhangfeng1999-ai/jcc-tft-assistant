@@ -379,8 +379,5 @@ $("importFile").addEventListener("change", (e) => {
   if (e.target.files[0]) importJson(e.target.files[0]);
 });
 
-readCache();
-renderMeta(true, "本地缓存");
 renderChips();
-renderCards();
 loadRemote(false);
